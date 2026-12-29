@@ -47,5 +47,16 @@
     return categories.reduce((list, c) => list.concat(c.cards), []);
   }
 
-  RB.vocab = { add, normalize, slug, categories, get: (id) => byId[id] || null, allCards };
+  /** What the voice says for a card. Letters go through RB.letterSay so every letter is pronounced correctly. */
+  function spoken(card) {
+    if (card.letter && RB.letterSay) return RB.letterSay(card.letter) + '. ' + card.word;
+    return card.say || card.word;
+  }
+
+  /** What the voice says for the example sentence (can differ from what is shown, e.g. 'A is for apple'). */
+  function spokenSentence(card) {
+    return card.saySentence || card.sentence;
+  }
+
+  RB.vocab = { add, normalize, slug, categories, get: (id) => byId[id] || null, allCards, spoken, spokenSentence };
 })(window.RB);

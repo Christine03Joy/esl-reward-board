@@ -90,7 +90,7 @@
       const idx = i++;
       const ch = list[idx];
       if (onLetter) onLetter(idx);
-      if (on()) utter((RB.LETTER_NAMES && RB.LETTER_NAMES[ch.toUpperCase()]) || ch, { rate: 0.85, onend: () => setTimeout(next, 140) });
+      if (on()) utter(RB.letterSay(ch), { rate: 0.85, onend: () => setTimeout(next, 140) });
       else setTimeout(next, 650);
     }
     next();

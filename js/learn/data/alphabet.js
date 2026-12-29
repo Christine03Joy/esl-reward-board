@@ -1,8 +1,4 @@
 (function () {
-  // Letter names make the voice say "ay, bee, see" instead of guessing.
-  const NAMES = { A: 'ay', B: 'bee', C: 'see', D: 'dee', E: 'ee', F: 'ef', G: 'jee', H: 'aitch', I: 'eye', J: 'jay', K: 'kay', L: 'el', M: 'em', N: 'en', O: 'oh', P: 'pee', Q: 'cue', R: 'ar', S: 'ess', T: 'tee', U: 'you', V: 'vee', W: 'double you', X: 'ex', Y: 'why', Z: 'zee' };
-  RB.LETTER_NAMES = NAMES;
-
   const WORDS = [
     ['A', 'Apple', '🍎'], ['B', 'Ball', '⚽'], ['C', 'Cat', '🐱'], ['D', 'Dog', '🐶'], ['E', 'Elephant', '🐘'],
     ['F', 'Fish', '🐟'], ['G', 'Grapes', '🍇'], ['H', 'Hat', '👒'], ['I', 'Ice Cream', '🍦'], ['J', 'Juice', '🧃'],
@@ -20,11 +16,12 @@
       id: 'alphabet-' + L.toLowerCase(),
       word: word,
       title: L + ' ' + L.toLowerCase(),
-      letter: L,
+      letter: L, // spoken through RB.letterSay (see letters.js) so every letter is pronounced correctly
       art: { letter: L, e: pic },
-      say: NAMES[L] + '. ' + word,
+      say: word,
       def: [L + ' is a letter.', 'Big ' + L + ', small ' + L.toLowerCase() + '.', L + ' is for ' + word.toLowerCase() + '.'],
-      sentence: L + ' is for ' + word.toLowerCase() + '.'
+      sentence: L + ' is for ' + word.toLowerCase() + '.',
+      saySentence: 'The letter ' + L + ' is for ' + word.toLowerCase() + '.'
     }))
   });
 })();

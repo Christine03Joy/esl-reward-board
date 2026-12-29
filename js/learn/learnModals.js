@@ -125,7 +125,7 @@
           row('slow', '🐢 Slow voice by default', 'Speak slowly for beginners', p.slow) +
           row('autoSay', '▶️ Say the word on each new card', 'When you press Next / Previous', p.autoSay) +
           row('caps', '🔠 CAPITAL letters', 'Show words as DOG instead of Dog', p.caps) +
-          '<div class="modal-actions"><button type="button" class="btn btn-soft" data-test>🔊 Test voice</button><button type="button" class="btn btn-primary" data-close>Done</button></div>' +
+          '<div class="modal-actions"><button type="button" class="btn btn-soft" data-test>🔊 Test voice</button><button type="button" class="btn btn-soft" data-letters>🔤 Check letter sounds</button><button type="button" class="btn btn-primary" data-close>Done</button></div>' +
           '<div class="shortcuts"><b>Keyboard shortcuts</b> (flashcards): ← → change card · Space flip · S say · F fullscreen · Esc exit fullscreen</div>' +
         '</div>'
     });
@@ -138,8 +138,48 @@
       if (t.name === 'voice') LS().setPref('voice', t.value);
       if (onChange) onChange();
     });
+    m.el.querySelector('[data-letters]').addEventListener('click', () => { m.close(); letterCheck(); });
     m.el.querySelector('[data-test]').addEventListener('click', () => {
       if (!RB.speech.say('Hello! Let\'s learn English!')) RB.toast(RB.speech.supported ? 'Turn the voice on first.' : 'This browser cannot speak.');
+    });
+  }
+
+  /**
+   * Check letter sounds: hear all 26 letters on THIS device's voice and fix any that sound wrong.
+   * (Voices differ: one may read "ay" as "eye".) Corrections are saved in this browser.
+   */
+  function letterCheck() {
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    const mine = LS().prefs.letters || {};
+    const m = RB.modals.open({
+      title: '🔤 Check Letter Sounds',
+      className: 'modal-form modal-letters',
+      body:
+        '<p class="modal-text">Tap 🔊 to hear each letter. If a letter sounds wrong, type how it should be spoken (for example <b>bee</b>, <b>letter A</b>, <b>double you</b>) and tap 🔊 again. Leave it empty to use the built-in sound.</p>' +
+        '<div class="lc-grid">' + letters.map((L) =>
+          '<div class="lc-row" data-row="' + L + '"><b class="lc-letter">' + L + '</b>' +
+          '<button type="button" class="lc-play" data-play="' + L + '" aria-label="Hear ' + L + '">' + U.emojiImg('🔊') + '</button>' +
+          '<input class="lc-input" data-letter="' + L + '" maxlength="20" value="' + U.escapeHtml(mine[L] || '') + '" placeholder="' + U.escapeHtml(RB.LETTER_DEFAULT[L]) + '" aria-label="How ' + L + ' is spoken"></div>').join('') + '</div>' +
+        '<div class="modal-actions"><button type="button" class="btn btn-soft" data-all>▶ Play A to Z</button><button type="button" class="btn btn-ghost" data-reset>Reset all</button><button type="button" class="btn btn-primary" data-close>Done</button></div>'
+    });
+    const say = (L) => { if (!RB.speech.say(RB.letterSay(L), { slow: false })) RB.toast(RB.speech.supported ? 'Voice is turned off in Settings.' : 'This browser cannot speak.'); };
+    m.el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-play]');
+      if (b) say(b.dataset.play);
+    });
+    m.el.addEventListener('change', (e) => {
+      const i = e.target.closest('[data-letter]');
+      if (i) { LS().setLetter(i.dataset.letter, i.value); say(i.dataset.letter); }
+    });
+    m.el.querySelector('[data-all]').addEventListener('click', () => {
+      RB.speech.spell(letters.join(''), (idx) => {
+        m.el.querySelectorAll('.lc-row').forEach((r, k) => r.classList.toggle('lit', k === idx));
+      });
+    });
+    m.el.querySelector('[data-reset]').addEventListener('click', () => {
+      LS().resetLetters();
+      m.el.querySelectorAll('.lc-input').forEach((i) => { i.value = ''; });
+      RB.toast('Letter sounds reset');
     });
   }
 
@@ -161,5 +201,5 @@
     }));
   }
 
-  RB.learnModals = { editor, settings, rewardPicker };
+  RB.learnModals = { editor, settings, letterCheck, rewardPicker };
 })(window.RB);

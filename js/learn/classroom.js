@@ -12,7 +12,9 @@
   // Preview pictures for categories whose cards are drawn (not emoji).
   const PEEK = {
     colors: ['🎨', '🖍️', '🌈'], alphabet: ['🍎', '⚽', '🐱'], shapes: ['🔺', '🟦', '⭐'], numbers: ['🎈', '🍎', '⭐'],
-    actions: ['👏', '🏃', '💃'], body: ['👀', '👂', '✋'], weather: ['☀️', '🌧️', '❄️']
+    actions: ['👏', '🏃', '💃'], body: ['👀', '👂', '✋'], weather: ['☀️', '🌧️', '❄️'],
+    house: ['🚪', '🪟', '🛏️'], school: ['✏️', '📏', '📚'], landmarks: ['🗻', '🗼', '🗿'], continents: ['🌍', '🌎', '🌏'],
+    countries: ['🗾', '🧳', '🗺️'], flags: ['🚩', '🎌', '🏁']
   };
 
   let root;
@@ -215,7 +217,7 @@
     }
     D.flipped = false;
     updateMeta();
-    if (P().autoSay && dir !== 0) setTimeout(() => { if (current() === card && view === 'deck') RB.speech.say(card.say); }, 380);
+    if (P().autoSay && dir !== 0) setTimeout(() => { if (current() === card && view === 'deck') RB.speech.say(RB.vocab.spoken(card)); }, 380);
   }
 
   function updateMeta() {
@@ -319,9 +321,9 @@
     switch (a) {
       case 'prev': go(-1); break;
       case 'next': go(1); break;
-      case 'say': if (card) RB.speech.say(card.say, { slow: false }); break;
-      case 'slow': if (card) RB.speech.say(card.say, { slow: true }); break;
-      case 'say-sentence': if (card) RB.speech.say(card.sentence); break;
+      case 'say': if (card) RB.speech.say(RB.vocab.spoken(card), { slow: false }); break;
+      case 'slow': if (card) RB.speech.say(RB.vocab.spoken(card), { slow: true }); break;
+      case 'say-sentence': if (card) RB.speech.say(RB.vocab.spokenSentence(card)); break;
       case 'spell': spellNow(); break;
       case 'flip': flip(); break;
       case 'toggle-word': setToggle('showWord', 'hide-word'); break;
@@ -373,7 +375,7 @@
       const ch = tile.textContent;
       tile.classList.remove('lit'); void tile.offsetWidth; tile.classList.add('lit');
       setTimeout(() => tile.classList.remove('lit'), 700);
-      RB.speech.say((RB.LETTER_NAMES && RB.LETTER_NAMES[ch.toUpperCase()]) || ch, { slow: false });
+      RB.speech.say(RB.letterSay(ch), { slow: false });
       return;
     }
     if (e.target.closest('.fc-card') && !e.target.closest('a,button')) flip();

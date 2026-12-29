@@ -327,6 +327,9 @@
     else if (a.letter) { type = 'letter'; inner = letterArt(a); }
     else if (a.drink) { type = 'drink'; inner = drinkArt(a); }
     else if (a.group) { type = 'group'; inner = groupArt(a); }
+    else if (a.flag && RB.artWorld) { type = 'flag'; inner = RB.artWorld.flag(a); }
+    else if (a.continent && RB.artWorld) { type = 'continent'; inner = RB.artWorld.continent(a); }
+    else if (a.country && RB.artWorld) { type = 'country'; inner = RB.artWorld.country(a); }
     else { inner = U.emojiImg(a.e || '⭐', 'art-emo'); }
 
     const motion = card.fx || MOTION_FX[a.fx] || (cat && cat.motion) || 'none';

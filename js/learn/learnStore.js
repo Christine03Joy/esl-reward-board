@@ -10,9 +10,10 @@
     voiceOn: true, voice: '', slow: false, autoSay: true, caps: true,
     showWord: true, showSpell: true, showSentence: false, teacher: true
   };
+  const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
   function fresh() {
-    return { custom: [], customCats: [], favorites: [], prefs: Object.assign({}, DEFAULT_PREFS) };
+    return { custom: [], customCats: [], favorites: [], prefs: Object.assign({}, DEFAULT_PREFS, { letters: {} }) };
   }
 
   let state = fresh();
@@ -49,6 +50,10 @@
         Object.keys(DEFAULT_PREFS).forEach((k) => {
           if (typeof d.prefs[k] === typeof DEFAULT_PREFS[k]) s.prefs[k] = d.prefs[k];
         });
+      }
+      // Teacher's corrections for how a letter is spoken (Settings → Check letter sounds)
+      if (d.prefs && d.prefs.letters && typeof d.prefs.letters === 'object') {
+        LETTERS.split('').forEach((L) => { const v = d.prefs.letters[L]; if (typeof v === 'string' && v.trim()) s.prefs.letters[L] = v.trim().slice(0, 20); });
       }
       state = s;
     } catch (e) {
@@ -119,6 +124,18 @@
     return isFav(id);
   }
 
+  /** Set (or clear, with empty text) how a letter is spoken. */
+  function setLetter(L, text) {
+    const t = String(text || '').trim().slice(0, 20);
+    if (t) state.prefs.letters[L] = t; else delete state.prefs.letters[L];
+    save();
+  }
+
+  function resetLetters() {
+    state.prefs.letters = {};
+    save();
+  }
+
   function setPref(k, v) {
     state.prefs[k] = v;
     commit();
@@ -160,7 +177,7 @@
     get prefs() { return state.prefs; },
     subscribe: (fn) => listeners.push(fn),
     saveCard, deleteCard, customCards, addCategory,
-    isFav, toggleFav, setPref,
+    isFav, toggleFav, setPref, setLetter, resetLetters,
     findCard, category, deck, pickableCategories,
     reload: load
   };

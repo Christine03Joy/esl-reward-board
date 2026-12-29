@@ -189,8 +189,9 @@
 
     // 16. Vocabulary library
     const all = RB.vocab.allCards();
-    check('library has 300+ cards', all.length >= 300, all.length);
-    check('15 categories', RB.vocab.categories.length === 15);
+    check('library has 500+ cards', all.length >= 500, all.length);
+    const NCAT = RB.vocab.categories.length;
+    check('25 categories', NCAT === 25, NCAT);
     check('every card id is unique', new Set(all.map((c) => c.id)).size === all.length);
     const incomplete = all.filter((c) => !c.word || !c.spell || !c.say || !c.def.length || !c.sentence || !c.cat);
     check('every card has word, spelling, pronunciation, definition, sentence', incomplete.length === 0, incomplete.map((c) => c.id).slice(0, 5));
@@ -204,6 +205,37 @@
     check('every illustration renders', badArt.length === 0, badArt.slice(0, 5));
     const noAsset = all.filter((c) => c.art.e && c.art.e.indexOf('svg:') !== 0 && !RB.util.emojiSrc(c.art.e)).map((c) => c.id);
     check('every picture has local artwork', noAsset.length === 0, noAsset);
+    // New categories (2026-12-29 request)
+    const cat = (id) => RB.vocab.get(id);
+    const words = (id) => cat(id).cards.map((c) => c.word);
+    check('Food and Snacks has no fruits', !['Apple', 'Banana', 'Orange', 'Grapes', 'Strawberry', 'Watermelon'].some((w) => words('food').includes(w)));
+    check('Food and Snacks has fries, burger, chips, cookies, biscuits, pizza, tacos', ['French Fries', 'Hamburger', 'Chips', 'Cookies', 'Biscuits', 'Pizza', 'Taco'].every((w) => words('food').includes(w)), words('food'));
+    check('Fruits category has the fruits', ['Apple', 'Banana', 'Orange', 'Grapes', 'Strawberry', 'Watermelon', 'Mango', 'Pineapple'].every((w) => words('fruits').includes(w)));
+    check('Vegetables category', ['Carrot', 'Potato', 'Tomato', 'Corn', 'Broccoli'].every((w) => words('vegetables').includes(w)) && cat('vegetables').cards.length >= 12);
+    check('Insects category', ['Ant', 'Bee', 'Butterfly', 'Ladybug', 'Spider'].every((w) => words('insects').includes(w)));
+    check('Parts of the House category', ['Roof', 'Door', 'Window', 'Kitchen', 'Bedroom', 'Bathroom', 'Stairs'].every((w) => words('house').includes(w)));
+    check('School Supplies category', ['Pencil', 'Eraser', 'Ruler', 'Scissors', 'Backpack', 'Notebook'].every((w) => words('school').includes(w)));
+    check('Toys category', ['Teddy Bear', 'Doll', 'Ball', 'Kite', 'Puzzle', 'Robot'].every((w) => words('toys').includes(w)));
+    check('Famous Places include the new landmarks', ['Big Ben', 'Colosseum', 'Sydney Opera House', 'Mount Fuji', 'Machu Picchu', 'Niagara Falls'].every((w) => words('landmarks').includes(w)) && cat('landmarks').cards.length >= 25);
+    check('7 continents', words('continents').join() === 'Asia,Africa,North America,South America,Europe,Oceania,Antarctica', words('continents'));
+    check('Countries and Flags use the same country list', cat('countries').cards.length === RB.WORLD.length && cat('flags').cards.length === RB.WORLD.length && RB.WORLD.length >= 30);
+    check('every country has a flag, a map outline and a continent', RB.WORLD.every((r) => RB.MAPS.countries[r[0]] && RB.MAPS.continents[r[3]]), RB.WORLD.filter((r) => !RB.MAPS.countries[r[0]]).map((r) => r[1]));
+    check('flag cards show the flag picture', /flag-img/.test(RB.art.render(cat('flags').cards[0])) && /assets\/flags\/us\.svg/.test(RB.art.render(cat('flags').cards[0])));
+    check('country cards show outline + flag badge', /flag-badge/.test(RB.art.render(cat('countries').cards[0])) && /<path d="M/.test(RB.art.render(cat('countries').cards[0])));
+    check('continent cards show a map', cat('continents').cards.every((c) => /map-svg/.test(RB.art.render(c))));
+    check('Philippines is included', words('countries').includes('Philippines') && words('flags').includes('Philippines'));
+
+    // Pronunciation safety (2026-12-29): letters were mispronounced (A sounded like I)
+    const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    check('every letter has a spoken form', ALPHA.every((L) => RB.letterSay(L) && RB.letterSay(L).length > 0));
+    check('letter A is not spoken as "ay" (sounds like "eye")', RB.letterSay('A') !== 'ay' && /letter A/.test(RB.letterSay('A')), RB.letterSay('A'));
+    check('letters G and R use the checked spellings', RB.letterSay('G') === 'gee' && RB.letterSay('R') === 'are');
+    check('no letter uses a spelling known to be misread', ALPHA.every((L) => !['ay', 'aye', 'jee', 'ar', 'eh'].includes(RB.letterSay(L))));
+    const readCard = cat('actions').cards.find((c) => c.word === 'Read');
+    check('"Read" is spoken as "reed"; example sentence is not ambiguous', readCard.say === 'Reed' && !/\bI read\b/.test(readCard.sentence), readCard.sentence);
+    check('"Close" is spoken with context', cat('actions').cards.find((c) => c.word === 'Close').say === 'Close the door');
+    const aCard = cat('alphabet').cards[0];
+    check('alphabet sentences are spoken with "The letter A"', RB.vocab.spokenSentence(aCard) === 'The letter A is for apple.' && aCard.sentence === 'A is for apple.', RB.vocab.spokenSentence(aCard));
     check('action cards use the cartoon kid', RB.vocab.get('actions').cards.every((c) => c.art.pose));
     check('animal card back data (dog)', all.find((c) => c.id === 'animals-dog').sound === 'Woof! Woof!');
 
@@ -212,7 +244,7 @@
     check('learn view shown', document.body.classList.contains('on-learn') && !$('#viewLearn').hidden && $('#viewBoard').hidden);
     check('nav tab active', $('.nav-tab[data-view="learn"]').classList.contains('active'));
     check('homepage title', $('.hero-title').textContent === "LET'S LEARN ENGLISH!" && /Explore, Discover/.test($('.hero-sub').textContent));
-    check('15 category cards with counts', $$('.cat-card').length === 15 && /30 cards/.test($('.cat-card[data-cat="animals"]').textContent));
+    check('every category has a card on the homepage, with counts', $$('.cat-card').length === NCAT && /30 cards/.test($('.cat-card[data-cat="animals"]').textContent));
     check('reward controls hidden on flashcards', getComputedStyle($('#controls')).display === 'none');
     check('student chip shows name', /Alex/.test($('#studentChip').textContent));
 
@@ -223,7 +255,7 @@
       const n = LS.deck(cat.id).length;
       if (!$('.fc-card .art-main') || count() !== '1 / ' + n) failedCats.push(cat.id + ' ' + count());
     }
-    check('all 15 categories open with a card', failedCats.length === 0, failedCats);
+    check('all categories open with a card', failedCats.length === 0, failedCats);
 
     // 19. Flashcard controls
     await go('#/learn/animals', 200);
@@ -257,7 +289,7 @@
       check('slow pronunciation', lastSaid().text === 'Dog' && lastSaid().rate < 0.7, lastSaid());
       spoken.length = 0;
       learn('spell').click(); await sleep(500);
-      check('spell says each letter', spoken.map((s) => s.text).join(',') === 'dee,oh,jee', spoken.map((s) => s.text));
+      check('spell says each letter', spoken.map((s) => s.text).join(',') === 'dee,oh,gee', spoken.map((s) => s.text));
       $('.fc-card .ltile').click();
       check('tap a letter to hear it', lastSaid().text === 'dee');
       $('.fc-card [data-learn="say-sentence"]').click();
@@ -268,8 +300,25 @@
       LS.setPref('voiceOn', true);
       await go('#/learn/alphabet', 150);
       learn('say').click();
-      check('alphabet says letter name + word', lastSaid().text === 'ay. Apple', lastSaid());
+      check('alphabet says letter name + word', lastSaid().text === 'letter A. Apple', lastSaid());
+      spoken.length = 0;
+      RB.speech.spell('CAT', null, null); await sleep(900);
+      check('spelling CAT says see, letter A, tee', spoken.map((s) => s.text).join(',') === 'see,letter A,tee', spoken.map((s) => s.text));
       await go('#/learn/animals', 150);
+      learn('settings').click(); await sleep(60);
+      $('.modal [data-letters]').click(); await sleep(250);
+      check('letter check dialog lists all 26 letters', $$('.modal-letters .lc-row').length === 26);
+      spoken.length = 0;
+      $('.modal-letters [data-play="A"]').click();
+      check('letter check plays a letter', lastSaid().text === 'letter A', lastSaid());
+      const inp = $('.modal-letters .lc-input[data-letter="A"]');
+      inp.value = 'hey eigh'; inp.dispatchEvent(new Event('change', { bubbles: true }));
+      check('teacher can correct a letter (saved)', RB.letterSay('A') === 'hey eigh' && lastSaid().text === 'hey eigh' && LS.prefs.letters.A === 'hey eigh');
+      LS.reload();
+      check('letter correction survives reload', RB.letterSay('A') === 'hey eigh');
+      $('.modal-letters [data-reset]').click();
+      check('reset letters restores the default', RB.letterSay('A') === 'letter A');
+      $('.modal-letters [data-close]').click(); await sleep(250);
     } else {
       check('speech API available', false, 'no speechSynthesis');
     }
@@ -340,7 +389,7 @@
     const imgCard = LS.saveCard({ word: 'Photo', cat: LS.addCategory('Toys', '🧸').id, art: { img: pic }, def: ['A photo.'], sentence: 'I like the photo.' });
     check('custom card with uploaded picture', !!imgCard && /<img class="art-photo"/.test(RB.art.render(imgCard)));
     await go('#/learn', 150);
-    check('custom category on homepage', $$('.cat-card').length === 16 && /Toys/.test($('.cat-grid').textContent));
+    check('custom category on homepage', $$('.cat-card').length === NCAT + 1 && /Toys/.test($('.cat-grid').textContent));
     LS.reload();
     check('custom cards persist after reload', LS.customCards().length === 2 && LS.state.customCats.length === 1 && LS.isFav(favId));
     await go('#/learn/' + imgCard.cat, 150);

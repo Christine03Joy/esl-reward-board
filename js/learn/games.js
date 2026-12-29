@@ -143,7 +143,7 @@
     G.qIndex = 0;
     G.options = (G.game.id === 'match' || G.game.id === 'listen') ? options(G.card, Math.min(4, Math.max(2, G.queue.length))) : [];
     render();
-    if (G.game.id === 'listen') setTimeout(() => RB.speech.say(G.card.say), 450);
+    if (G.game.id === 'listen') setTimeout(() => RB.speech.say(RB.vocab.spoken(G.card)), 450);
     if (G.game.id === 'see') setTimeout(() => RB.speech.say(questions(G.card)[0]), 450);
   }
 
@@ -167,7 +167,7 @@
           if (bi === i) { b.textContent = card.spell[bi]; b.classList.add('filled', 'lit'); }
           else b.classList.remove('lit');
         });
-      }, () => RB.speech.say(card.say));
+      }, () => RB.speech.say(RB.vocab.spoken(card)));
       return;
     }
     if (G.game.id === 'match' || G.game.id === 'listen') {
@@ -176,11 +176,11 @@
         else c.classList.add('dim');
       });
       G.answered = true;
-      RB.speech.say(card.say);
+      RB.speech.say(RB.vocab.spoken(card));
       return;
     }
     render();
-    RB.speech.say(card.say);
+    RB.speech.say(RB.vocab.spoken(card));
   }
 
   function pick(btn) {
@@ -191,7 +191,7 @@
       btn.classList.add('right');
       root.querySelectorAll('.choice').forEach((c) => { if (c !== btn) c.classList.add('dim'); });
       cheer(btn);
-      RB.speech.say(G.card.say);
+      RB.speech.say(RB.vocab.spoken(G.card));
     } else {
       btn.classList.remove('wrong'); void btn.offsetWidth; btn.classList.add('wrong');
       RB.toast('🙂 Try again!');
@@ -208,16 +208,16 @@
     const card = G.card;
     switch (a.dataset.learn || a.dataset.g) {
       case 'next': RB.speech.stop(); next(); break;
-      case 'say': RB.speech.say(card.say); break;
-      case 'hear': RB.speech.say(card.say); break;
-      case 'slowhear': RB.speech.say(card.say, { slow: true }); break;
+      case 'say': RB.speech.say(RB.vocab.spoken(card)); break;
+      case 'hear': RB.speech.say(RB.vocab.spoken(card)); break;
+      case 'slowhear': RB.speech.say(RB.vocab.spoken(card), { slow: true }); break;
       case 'ask': RB.speech.say(G.game.id === 'see' ? questions(card)[G.qIndex % questions(card).length]
         : G.game.id === 'spell' ? 'Can you spell this word?' : G.game.id === 'match' ? 'Which word matches the picture?' : 'What is this?'); break;
       case 'nextq': G.qIndex++; render(); RB.speech.say(questions(card)[G.qIndex % questions(card).length]); break;
       case 'reveal': reveal(); break;
       case 'hint': {
         const blank = Array.from(root.querySelectorAll('.blank')).find((x) => !x.textContent);
-        if (blank) { blank.textContent = card.spell[Number(blank.dataset.i)]; blank.classList.add('filled', 'lit'); RB.speech.say(RB.LETTER_NAMES[blank.textContent] || blank.textContent); }
+        if (blank) { blank.textContent = card.spell[Number(blank.dataset.i)]; blank.classList.add('filled', 'lit'); RB.speech.say(RB.letterSay(blank.textContent)); }
         break;
       }
       case 'correct': cheer(); break;

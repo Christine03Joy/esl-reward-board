@@ -4,7 +4,7 @@ One app, two teaching tools for online English lessons:
 
 1. **Reward Board** – click a reward, it pops up big with confetti and a "CONGRATULATIONS!"
    banner, then stamps itself onto the student's board.
-2. **Flashcard Classroom** – 301 illustrated vocabulary cards in 15 categories, with
+2. **Flashcard Classroom** – 529 illustrated vocabulary cards in 25 categories, with
    pronunciation, spelling, flip-cards, five learning games, custom cards and a fullscreen
    teaching mode for screen sharing.
 
@@ -44,10 +44,12 @@ The browser Back button works too (e.g. Back from a card returns to the categori
 
 ## Flashcard Classroom
 
-**Categories:** Animals (30), Transportation (18), Places Around the World (24), Beverages (12),
-Food and Snacks (21), Colors (13), Alphabet A–Z (26), Shapes (13), Numbers 0–20 + tens to 100 (29),
-Weather (12), Feelings and Emotions (15), Body Parts (18), Clothing (16), Family (12),
-Action Words (42). Plus **My Favorites**, **Random Mix** and **My Cards**.
+**Categories (25):** Animals (30), Insects and Bugs (12), Fruits (16), Vegetables (16), Food and Snacks (33),
+Beverages (12), Colors (13), Alphabet A–Z (26), Numbers 0–20 + tens to 100 (29), Shapes (13), Body Parts (18),
+Feelings and Emotions (15), Family Members (12), Clothing and Accessories (16), Action Words (42), Weather (12),
+Parts of the House (24), School Supplies (22), Toys (21), Transportation (18), Places Around the World (24),
+Famous Places Around the World (29), Continents (7), Countries (35) and Flags of the World (35).
+Plus **My Favorites**, **Random Mix** and **My Cards**.
 
 **Every card has:** a picture, the word, spelling tiles (D - O - G), pronunciation, a simple
 definition, an example sentence and (for animals) the animal sound. Click a card to **flip** it.
@@ -62,6 +64,14 @@ definition, an example sentence and (for animals) the animal sound. Click a card
 - A cartoon kid who really **performs all 42 actions** (claps, jumps, waves, runs…), and the
   same kid with the named part glowing for **body parts**.
 - Animated weather: rain, snow, wind, lightning, fog, sunshine.
+- **Flags** are the real flags (flag-icons, MIT). **Countries** show the country's true outline (Natural Earth,
+  public domain) with its flag and a famous symbol. **Continents** are shown on a world map with the continent
+  highlighted (Antarctica is seen from above the South Pole).
+- **Parts of the House**: a cartoon house with the named part glowing (roof, chimney, wall, door, window, fence),
+  plus drawings of stairs, floor, garage and the rooms.
+- Hand-drawn **famous places**: Big Ben, Colosseum, Leaning Tower of Pisa, Sydney Opera House, Golden Gate Bridge,
+  Christ the Redeemer, Burj Khalifa, Stonehenge, Parthenon, a windmill, Niagara Falls, Grand Canyon, Angkor Wat,
+  Saint Basil's Cathedral and the Hollywood Sign.
 
 **Teacher controls** (bottom bar; turn **Teacher Mode** off for a simpler bar):
 
@@ -82,6 +92,21 @@ Keyboard: ← → change card · Space flip · S say · F fullscreen · Esc exit
 
 **⚙️ Settings:** voice on/off, choose the voice (the best natural English voice on the device is
 picked automatically), slow voice by default, say each word automatically on Next, CAPITAL letters.
+
+**🔤 Check letter sounds** (in Settings): plays all 26 letters on *this* device's voice. If a letter sounds
+wrong, type how it should be spoken (for example `bee`) and it is saved for next time.
+
+### Pronunciation – what was checked
+
+Browsers read lone letters badly: "A" is read as the word *a* ("uh"), and respelling it "ay" is read as
+*aye*, which sounds like **I**. So letters are spoken like this (see `js/learn/letters.js`):
+A = "letter A", B = "bee", G = "gee", R = "are" …. Example sentences for A–Z are spoken as
+"The letter A is for apple."; "Read" is spoken "reed" and "Close" as "Close the door".
+
+All 26 letters were verified by speaking them with the two Windows voices (Microsoft David and Zira) and
+letting a speech recognizer say which letter it heard. That check reproduced the problem (Zira heard "ay"
+as I) and confirmed the fixes. Other voices (Edge "Natural" voices, Google voices, phones) could not be
+tested this way, which is why the **Check letter sounds** screen exists.
 
 **Learning games** (🎮 on any category):
 1. **Guess the Word** – picture only, "What is this?", reveal the answer.
@@ -136,15 +161,18 @@ Each category is a file in `js/learn/data/`. Add a line to its `cards` list:
 
 - The second item is the picture: an emoji, or `{ e: '🐶', badge: '🦴' }`, `{ shape: 'star', color: '#FFD23F' }`,
   `{ color: '#E53935', obj: '🍎' }`, `{ pose: 'jump' }`, `{ svg: 'eiffel' }`, …
-- To add a whole new category, copy any data file, change `id`, `name`, `icon`, `theme` and
-  the cards, and add a `<script>` line for it in `index.html` and `tests/load.js`.
+- To add a whole new category, copy any data file, change `id`, `name`, `icon`, `theme` and the cards,
+  add its name to `CATEGORIES` in `tools/sync-scripts.mjs`, then run `node tools/sync-scripts.mjs`
+  (it updates `index.html` and the test pages).
+- To add a country: add a row to `js/learn/data/world.js`, then run
+  `node tools/build-world.mjs <flag-icons folder> <natural-earth geojson>`.
 - If you use a **new emoji**, run `node tools/build-emoji.mjs <path-to-fluentui-emoji>` to copy
   its artwork (otherwise the device's own emoji is shown – it still works).
 
 ## Tests
 
 - `powershell -ExecutionPolicy Bypass -File tests\run-tests.ps1` – opens the app in headless
-  Microsoft Edge and clicks through everything (144 checks: rewards, celebrations, undo,
+  Microsoft Edge and clicks through everything (173 checks: rewards, celebrations, undo,
   milestones, every flashcard category, every illustration, pronunciation, spelling, flip,
   toggles, shuffle/random, favorites, teacher & fullscreen mode, keyboard, custom cards and
   categories, picture upload, all five games, the reward picker and switching sections).
@@ -161,6 +189,7 @@ esl-reward-board/
 ├── css/learn.css              Navigation + Flashcard Classroom styles
 ├── js/
 │   ├── emoji-assets.js        List of bundled pictures (generated)
+│   ├── learn/mapdata.js       Country and continent outlines (generated)
 │   ├── util.js, icons.js      Helpers, Lucide icons
 │   ├── store.js               Reward Board data + saving
 │   ├── sound.js, confetti.js  Sounds and confetti
@@ -171,12 +200,14 @@ esl-reward-board/
 │       ├── data/*.js          One file per category (the vocabulary)
 │       ├── learnStore.js      Custom cards, favorites, settings
 │       ├── speech.js          Pronunciation (Web Speech API)
-│       ├── art.js             Illustrations
+│       ├── letters.js         How each letter is spoken (checked)
+│       ├── art.js             Illustrations (+ art-landmarks, art-things, art-world)
 │       ├── poses.js           Cartoon kid for actions and body parts
 │       ├── classroom.js       Category page + flashcard viewer + teacher mode
 │       ├── games.js           The five learning games
 │       └── learnModals.js     Card editor, settings, reward picker
 ├── assets/emoji/              Fluent Emoji artwork (MIT, see LICENSE.txt there)
+├── assets/flags/              Flags of 35 countries (MIT)
 ├── tools/                     build-emoji.mjs, serve.mjs (developer tools, not published)
 ├── tests/                     Automated tests, screenshots, gallery
 └── .github/workflows/deploy.yml   Automatic GitHub Pages deployment
@@ -197,5 +228,5 @@ esl-reward-board/
 - Microsoft Fluent Emoji has no family-group pictures, so **Parents** and **Family** are shown as
   separate people side by side.
 
-Artwork: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT) ·
+Artwork: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT) · Flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT) · Maps: [Natural Earth](https://www.naturalearthdata.com) (public domain) ·
 Icons: [Lucide](https://lucide.dev) (ISC).

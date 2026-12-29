@@ -4,7 +4,7 @@
  * - Pictures (assets/emoji): cached on first visit and served from the cache.
  * The list of files comes from index.html itself, so nothing here needs updating.
  */
-const CACHE = 'star-class-v1';
+const CACHE = 'star-class-v2';
 
 async function precache() {
   const cache = await caches.open(CACHE);
@@ -17,6 +17,9 @@ async function precache() {
     const list = await (await fetch('js/emoji-assets.js', { cache: 'reload' })).text();
     const keys = (list.match(/"([0-9a-f-]+)"/g) || []).map((k) => k.slice(1, -1));
     await Promise.all(keys.map((k) => add('assets/emoji/' + k + '.svg')));
+    const world = await (await fetch('js/learn/data/world.js', { cache: 'reload' })).text();
+    const flags = (world.match(/\['([a-z]{2})',/g) || []).map((m) => m.slice(2, 4));
+    await Promise.all(flags.map((c) => add('assets/flags/' + c + '.svg')));
   } catch (e) { /* offline during install: runtime caching still works */ }
 }
 
