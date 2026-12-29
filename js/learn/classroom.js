@@ -133,7 +133,7 @@
         iconBtn('shuffle', '🔀', 'Shuffle') + tog('random', '🎲', 'Random', D.random) + iconBtn('fav', '⭐', 'Favorite', ' data-fav') +
       '</div>' +
       '<div class="tgroup">' +
-        iconBtn('teach', '📺', 'Fullscreen') + iconBtn('games', '🎮', 'Games') + iconBtn('reward', '🏆', 'Reward') +
+        iconBtn('teach', '📺', 'Fullscreen') + iconBtn('all', '📚', 'All Cards') + iconBtn('games', '🎮', 'Games') + iconBtn('reward', '🏆', 'Reward') +
       '</div>' +
       '<div class="tgroup custom-only">' + iconBtn('edit', '✏️', 'Edit') + iconBtn('delete', '🗑️', 'Delete') + '</div>' +
     '</div>';
@@ -149,6 +149,7 @@
           '<a class="pill-btn" href="#/learn">' + RB.icon('undo') + '<span>Categories</span></a>' +
           '<h2 class="deck-title">' + U.emojiImg(cat.icon, 'deck-ico') + '<span>' + U.escapeHtml(cat.name) + '</span></h2>' +
           '<div class="deck-count" aria-live="polite"></div>' +
+          (D.catId === 'random' ? '' : '<a class="pill-btn all-btn" href="#/learn/' + encodeURIComponent(D.catId) + '/all" title="See every card in this subject on one page">' + U.emojiImg('📚', 'pill-ico') + '<span>All cards</span></a>') +
           '<button type="button" class="pill-btn teacher-switch' + (p.teacher ? ' on' : '') + '" data-learn="teacher-mode" aria-pressed="' + p.teacher + '" title="Show or hide the extra teaching controls">' +
             '<span class="switch-dot"></span><span>Teacher Mode</span></button>' +
           '<button type="button" class="pill-btn" data-learn="settings" title="Voice and display settings">' + U.emojiImg('⚙️', 'pill-ico') + '<span>Settings</span></button>' +
@@ -346,7 +347,8 @@
         break;
       case 'teach': if (document.body.classList.contains('teach-mode')) exitTeach(); else enterTeach(); break;
       case 'teach-exit': exitTeach(); break;
-      case 'games': RB.games.menu(D.catId); break;
+      case 'games': case 'games-all': RB.games.menu(D.catId); break;
+      case 'all': if (D.catId !== 'random') location.hash = '#/learn/' + encodeURIComponent(D.catId) + '/all'; else RB.toast('Pick a category to see all its cards.'); break;
       case 'reward': RB.learnModals.rewardPicker(); break;
       case 'edit': if (card && card.custom) RB.learnModals.editor(card, (saved) => { D.cards[D.index] = saved; showCard(0); }); break;
       case 'delete': if (card && card.custom) deleteCurrent(card); break;
@@ -369,6 +371,8 @@
   }
 
   function onClick(e) {
+    const pickCard = e.target.closest('[data-pickcard]');
+    if (pickCard) { pendingFocus = pickCard.dataset.pickcard; return; }
     const btn = e.target.closest('[data-learn]');
     if (btn) { RB.sound.unlock(); act(btn.dataset.learn, btn); return; }
     const tile = e.target.closest('.ltile');
@@ -396,12 +400,54 @@
     else if (k === 'Escape') exitTeach();
   }
 
+  /* ---------- All cards of one subject on a single page ---------- */
+
+  function renderAll(catId) {
+    const cat = LS().category(catId);
+    if (!cat) { location.hash = '#/learn'; return; }
+    view = 'all';
+    D.catId = catId;
+    D.cat = cat;
+    const cards = LS().deck(catId);
+    const tiles = cards.map((c) => (
+      '<a class="all-card" href="#/learn/' + encodeURIComponent(catId) + '" data-pickcard="' + U.escapeHtml(c.id) + '" data-word="' + U.escapeHtml((c.word + ' ' + (c.title || '')).toLowerCase()) + '" title="Practice ' + U.escapeHtml(c.word) + '">' +
+        '<div class="fc-art scene-' + themeOf(c) + '">' + RB.art.render(c) + '</div>' +
+        '<div class="all-word">' + U.escapeHtml(display(c.title ? c.title + ' · ' + c.word : c.word)) + '</div>' +
+        (LS().isFav(c.id) ? '<span class="all-fav">' + U.emojiImg('⭐') + '</span>' : '') +
+      '</a>')).join('');
+    root.innerHTML =
+      '<div class="deck all-view theme-' + (cat.theme || 'mycards') + '">' +
+        '<div class="deck-head">' +
+          '<a class="pill-btn" href="#/learn">' + RB.icon('undo') + '<span>Categories</span></a>' +
+          '<h2 class="deck-title">' + U.emojiImg(cat.icon, 'deck-ico') + '<span>' + U.escapeHtml(cat.name) + ' – all cards</span></h2>' +
+          '<div class="deck-count"><b>' + cards.length + '</b> cards</div>' +
+          '<a class="pill-btn" href="#/learn/' + encodeURIComponent(catId) + '" title="Start from the first card">' + U.emojiImg('▶️', 'pill-ico') + '<span>Start from first</span></a>' +
+          '<button type="button" class="pill-btn" data-learn="games-all">' + U.emojiImg('🎮', 'pill-ico') + '<span>Games</span></button>' +
+        '</div>' +
+        '<div class="all-tools"><p class="all-hint">Tap a card to practice it.</p>' +
+          '<label class="all-search">' + U.emojiImg('🔍', 'pill-ico') + '<input type="search" placeholder="Find a word…" aria-label="Find a word" maxlength="30"></label></div>' +
+        (cards.length ? '<div class="all-grid">' + tiles + '</div><p class="all-none" hidden>No card with that word.</p>' : '<div class="deck-empty"><h3>No cards here yet</h3></div>') +
+      '</div>';
+    const input = root.querySelector('.all-search input');
+    if (input) {
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        let shown = 0;
+        root.querySelectorAll('.all-card').forEach((a) => { const ok = !q || a.dataset.word.indexOf(q) > -1; a.hidden = !ok; if (ok) shown++; });
+        root.querySelector('.all-none').hidden = shown > 0;
+      });
+    }
+    window.scrollTo(0, 0);
+    root.scrollTop = 0;
+  }
+
   /* ---------- router entry ---------- */
 
   function open(parts) {
     RB.speech.stop();
     if (!parts.length || !parts[0]) { renderHome(); return; }
     const catId = decodeURIComponent(parts[0]);
+    if (parts[1] === 'all') { exitTeach(); renderAll(catId); return; }
     if (parts[1] === 'game' && parts[2]) { exitTeach(); view = 'game'; RB.games.open(catId, parts[2]); return; }
     if (!(view === 'deck' && D.catId === catId && root.querySelector('.deck'))) openDeck(catId);
   }

@@ -433,6 +433,21 @@
       check(g + ': next picture', RB.games.state.card !== card);
     }
 
+    // All cards of a subject on one page
+    await go('#/learn/continents', 200);
+    check('deck has an All cards button', !!$('.deck-head .all-btn') && !!learn('all'));
+    $('.deck-head .all-btn').click(); await sleep(250);
+    check('all-cards page shows every continent', location.hash === '#/learn/continents/all' && $$('.all-card').length === 7 && /oceania/i.test($('.all-grid').textContent), [location.hash, $$('.all-card').length]);
+    check('all-cards page shows pictures', $$('.all-card .art-main').length === 7);
+    const sb = $('.all-search input'); sb.value = 'eur'; sb.dispatchEvent(new Event('input', { bubbles: true }));
+    check('search filters the cards', $$('.all-card').filter((a) => !a.hidden).length === 1);
+    sb.value = ''; sb.dispatchEvent(new Event('input', { bubbles: true }));
+    $$('.all-card').find((a) => /europe/i.test(a.textContent)).click(); await sleep(400);
+    check('tapping a card opens it for practice', location.hash === '#/learn/continents' && count() === '5 / 7' && $('.fc-card:not(.leaving) .word-text').textContent === 'EUROPE', [location.hash, count()]);
+    learn('all').click(); await sleep(250);
+    check('toolbar All Cards button works too', location.hash === '#/learn/continents/all');
+    await go('#/learn/animals/all', 250);
+    check('big subjects list every card (30 animals)', $$('.all-card').length === 30);
     // 25. Reward Board integration
     const totalBefore = RB.store.total();
     await go('#/learn/animals', 150);

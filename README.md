@@ -90,6 +90,7 @@ definition, an example sentence and (for animals) the animal sound. Click a card
 | 🔀 Shuffle · 🎲 Random | Mix the order / jump to random cards |
 | ⭐ Favorite | Save to **My Favorites** |
 | 📺 Fullscreen | Teaching mode: hides everything except the big card – ideal for Zoom / Meet. **Exit fullscreen** button or Esc to leave |
+| 📚 All Cards | Shows every card of the subject on ONE page (with a search box). Tap a card to practice it |
 | 🎮 Games · 🏆 Reward | Learning games for this category · give a reward |
 | ✏️ Edit · 🗑️ Delete | Only on your own cards |
 
