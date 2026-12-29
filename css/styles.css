@@ -23,6 +23,8 @@
   --emoji: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
 }
 
+[hidden] { display: none !important; }
+
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -90,10 +92,7 @@ button:focus-visible, input:focus-visible, .upload-btn:focus-within { outline: 4
 
 .app {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(290px, 370px) minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr);
-  grid-template-areas: 'top top' 'side main';
+  display: flex; flex-direction: column;
   gap: 18px;
   height: 100vh;
   height: 100dvh;
@@ -102,10 +101,18 @@ button:focus-visible, input:focus-visible, .upload-btn:focus-within { outline: 4
   padding: 26px 20px 18px;
 }
 
+.view { flex: 1; min-height: 0; }
+.view[hidden] { display: none !important; }
+.view-board {
+  display: grid;
+  grid-template-columns: minmax(290px, 370px) minmax(0, 1fr);
+  grid-template-areas: 'side main';
+  gap: 18px;
+}
+
 /* ---------- Top bar ---------- */
 
 .topbar {
-  grid-area: top;
   display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
   background: rgba(255, 255, 255, 0.92);
   border-radius: 999px;
@@ -659,7 +666,8 @@ button:focus-visible, input:focus-visible, .upload-btn:focus-within { outline: 4
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1180px) {
-  .app { grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); gap: 14px; padding: 22px 14px 14px; }
+  .app { gap: 14px; padding: 22px 14px 14px; }
+  .view-board { grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); gap: 14px; }
   .reward-card { min-height: 104px; }
   .bubble { display: none; }
   .ctl span { display: none; }
@@ -668,12 +676,8 @@ button:focus-visible, input:focus-visible, .upload-btn:focus-within { outline: 4
 }
 
 @media (max-width: 900px) {
-  .app {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
-    grid-template-areas: 'top' 'main' 'side';
-    height: auto; min-height: 100vh;
-  }
+  .app { height: auto; min-height: 100vh; }
+  .view-board { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'main' 'side'; }
   .topbar { border-radius: 26px; justify-content: center; }
   .board-area { min-height: 0; }
   .board { flex: none; overflow: visible; min-height: 280px; }

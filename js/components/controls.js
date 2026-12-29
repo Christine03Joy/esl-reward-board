@@ -48,6 +48,7 @@
     document.addEventListener('keydown', (e) => {
       const tag = (e.target && e.target.tagName) || '';
       if (/INPUT|TEXTAREA|SELECT/.test(tag) || document.querySelector('.modal-backdrop')) return;
+      if (document.body.classList.contains('on-learn')) return; // only on the Reward Board
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); RB.app.undo(); }
     });
   }

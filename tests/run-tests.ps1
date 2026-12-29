@@ -12,7 +12,7 @@ $url = 'file:///' + ($page -replace '\\', '/')
 $profile = Join-Path $env:TEMP ('rb-test-' + [guid]::NewGuid())
 
 $ErrorActionPreference = "Continue"
-$dom = & $edge --headless --disable-gpu --no-first-run --user-data-dir="$profile" --window-size=1366,900 --virtual-time-budget=60000 --dump-dom $url 2>$null | Out-String
+$dom = & $edge --headless --disable-gpu --no-first-run --user-data-dir="$profile" --window-size=1366,900 --virtual-time-budget=240000 --dump-dom $url 2>$null | Out-String
 Remove-Item -Recurse -Force $profile -ErrorAction SilentlyContinue
 
 if ($dom -match '(?s)<pre id="results"[^>]*>(.*?)</pre>') {

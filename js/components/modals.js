@@ -68,7 +68,7 @@
   }
 
   /** Resize an uploaded picture to fit 160x160 so it fits in localStorage. */
-  function resizeImage(file) {
+  function resizeImage(file, maxSize) {
     return new Promise((resolve, reject) => {
       if (!file || !/^image\//.test(file.type)) { reject(new Error('Please choose an image file (PNG, JPG, GIF, WebP).')); return; }
       if (file.size > 15 * 1024 * 1024) { reject(new Error('That picture is too big (max 15 MB).')); return; }
@@ -78,7 +78,7 @@
         const img = new Image();
         img.onerror = () => reject(new Error('That file does not look like a picture.'));
         img.onload = () => {
-          const max = 160;
+          const max = maxSize || 160;
           const scale = Math.min(1, max / Math.max(img.width, img.height));
           const w = Math.max(1, Math.round(img.width * scale));
           const h = Math.max(1, Math.round(img.height * scale));

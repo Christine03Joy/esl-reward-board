@@ -1,0 +1,43 @@
+/* Loads the app stylesheets and scripts for the test pages (same list as index.html). */
+window.RB_ASSET_BASE = '../';
+(function () {
+  var files = ["js/emoji-assets.js",
+    "js/util.js",
+    "js/icons.js",
+    "js/store.js",
+    "js/sound.js",
+    "js/confetti.js",
+    "js/components/rewardCard.js",
+    "js/components/sidebar.js",
+    "js/components/studentHeader.js",
+    "js/components/board.js",
+    "js/components/celebration.js",
+    "js/components/modals.js",
+    "js/components/controls.js",
+    "js/learn/vocab.js",
+    "js/learn/data/animals.js",
+    "js/learn/data/transport.js",
+    "js/learn/data/places.js",
+    "js/learn/data/drinks.js",
+    "js/learn/data/food.js",
+    "js/learn/data/colors.js",
+    "js/learn/data/alphabet.js",
+    "js/learn/data/shapes.js",
+    "js/learn/data/numbers.js",
+    "js/learn/data/weather.js",
+    "js/learn/data/feelings.js",
+    "js/learn/data/body.js",
+    "js/learn/data/clothes.js",
+    "js/learn/data/family.js",
+    "js/learn/data/actions.js",
+    "js/learn/learnStore.js",
+    "js/learn/speech.js",
+    "js/learn/poses.js",
+    "js/learn/art.js",
+    "js/learn/classroom.js",
+    "js/learn/games.js",
+    "js/learn/learnModals.js",
+    "js/app.js"];
+  document.write('<link rel="stylesheet" href="../css/styles.css"><link rel="stylesheet" href="../css/learn.css">');
+  files.forEach(function (f) { document.write('<script src="../' + f + '"></script>'); });
+})();

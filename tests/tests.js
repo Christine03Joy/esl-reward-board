@@ -14,6 +14,8 @@
   function check(name, ok, detail) {
     if (!ok) failed++;
     out.push((ok ? 'PASS ' : 'FAIL ') + name + (ok || detail === undefined ? '' : '  -> ' + JSON.stringify(detail)));
+    const pre = document.getElementById('results');
+    if (pre) pre.textContent = 'RUNNING... (' + out.length + ' checks so far)\n' + out.join('\n');
   }
   const card = (id) => $('.reward-card[data-reward="' + id + '"]');
   const tileCount = (id) => { const t = $('.tile[data-id="' + id + '"] .tile-count'); return t ? t.textContent : null; };
@@ -170,6 +172,234 @@
     // 15. Fullscreen button + layout
     check('fullscreen button present when supported', !!$('[data-action="fullscreen"]') === !!(document.fullscreenEnabled || document.webkitFullscreenEnabled));
     check('no horizontal scroll', document.documentElement.scrollWidth <= window.innerWidth, [document.documentElement.scrollWidth, window.innerWidth]);
+
+    /* ================= FLASHCARD CLASSROOM ================= */
+    const LS = RB.learnStore;
+    const go = async (h, ms) => { location.hash = h; await sleep(ms || 150); };
+    const count = () => ($('.deck-count') || {}).textContent;
+    const learn = (a) => $('#viewLearn [data-learn="' + a + '"]');
+
+    // Fake speech engine so pronunciation can be checked without audio.
+    const spoken = [];
+    if (window.speechSynthesis) {
+      window.speechSynthesis.speak = (u) => { spoken.push({ text: u.text, rate: u.rate }); setTimeout(() => u.onend && u.onend(), 5); };
+      window.speechSynthesis.cancel = () => {};
+    }
+    const lastSaid = () => (spoken[spoken.length - 1] || {});
+
+    // 16. Vocabulary library
+    const all = RB.vocab.allCards();
+    check('library has 300+ cards', all.length >= 300, all.length);
+    check('15 categories', RB.vocab.categories.length === 15);
+    check('every card id is unique', new Set(all.map((c) => c.id)).size === all.length);
+    const incomplete = all.filter((c) => !c.word || !c.spell || !c.say || !c.def.length || !c.sentence || !c.cat);
+    check('every card has word, spelling, pronunciation, definition, sentence', incomplete.length === 0, incomplete.map((c) => c.id).slice(0, 5));
+    const badArt = [];
+    all.forEach((c) => {
+      try {
+        const h = RB.art.render(c);
+        if (!h || /undefined|NaN/.test(h)) badArt.push(c.id);
+      } catch (e) { badArt.push(c.id + ': ' + e.message); }
+    });
+    check('every illustration renders', badArt.length === 0, badArt.slice(0, 5));
+    const noAsset = all.filter((c) => c.art.e && c.art.e.indexOf('svg:') !== 0 && !RB.util.emojiSrc(c.art.e)).map((c) => c.id);
+    check('every picture has local artwork', noAsset.length === 0, noAsset);
+    check('action cards use the cartoon kid', RB.vocab.get('actions').cards.every((c) => c.art.pose));
+    check('animal card back data (dog)', all.find((c) => c.id === 'animals-dog').sound === 'Woof! Woof!');
+
+    // 17. Navigation
+    await go('#/learn', 250);
+    check('learn view shown', document.body.classList.contains('on-learn') && !$('#viewLearn').hidden && $('#viewBoard').hidden);
+    check('nav tab active', $('.nav-tab[data-view="learn"]').classList.contains('active'));
+    check('homepage title', $('.hero-title').textContent === "LET'S LEARN ENGLISH!" && /Explore, Discover/.test($('.hero-sub').textContent));
+    check('15 category cards with counts', $$('.cat-card').length === 15 && /30 cards/.test($('.cat-card[data-cat="animals"]').textContent));
+    check('reward controls hidden on flashcards', getComputedStyle($('#controls')).display === 'none');
+    check('student chip shows name', /Alex/.test($('#studentChip').textContent));
+
+    // 18. Every category opens
+    const failedCats = [];
+    for (const cat of RB.vocab.categories) {
+      await go('#/learn/' + cat.id, 120);
+      const n = LS.deck(cat.id).length;
+      if (!$('.fc-card .art-main') || count() !== '1 / ' + n) failedCats.push(cat.id + ' ' + count());
+    }
+    check('all 15 categories open with a card', failedCats.length === 0, failedCats);
+
+    // 19. Flashcard controls
+    await go('#/learn/animals', 200);
+    check('first card is Dog', $('.fc-card:not(.leaving) .word-text').textContent === 'DOG');
+    check('spelling tiles D-O-G', $$('.fc-card:not(.leaving) .ltile').map((t) => t.textContent).join('') === 'DOG');
+    learn('next').click(); await sleep(60);
+    check('next card', count() === '2 / 30' && $('.fc-card:not(.leaving) .word-text').textContent === 'CAT');
+    check('slide animation classes', !!$('.fc-card.enter-right') && !!$('.fc-card.leaving'));
+    learn('prev').click(); await sleep(450);
+    check('previous card', count() === '1 / 30' && $$('.fc-card').length === 1);
+    learn('flip').click();
+    check('flip shows back', $('.fc-card').classList.contains('flipped') && /A dog is an animal/.test($('.fc-back').textContent) && /Woof/.test($('.fc-back').textContent));
+    $('.fc-card .fc-front').click();
+    check('click card flips back', !$('.fc-card').classList.contains('flipped'));
+    learn('toggle-word').click();
+    check('hide word', $('.fc-stage').classList.contains('hide-word') && LS.prefs.showWord === false);
+    learn('toggle-word').click();
+    check('show word', !$('.fc-stage').classList.contains('hide-word'));
+    learn('toggle-spell').click();
+    check('hide spelling', $('.fc-stage').classList.contains('hide-spell'));
+    learn('toggle-spell').click();
+    learn('toggle-sentence').click();
+    check('show sentence', !$('.fc-stage').classList.contains('hide-sentence') && /I have a/.test($('.fc-front .fc-sentence').textContent));
+    learn('toggle-sentence').click();
+
+    // 20. Pronunciation
+    if (window.speechSynthesis) {
+      learn('say').click();
+      check('listen says the word', lastSaid().text === 'Dog' && lastSaid().rate > 0.8, lastSaid());
+      learn('slow').click();
+      check('slow pronunciation', lastSaid().text === 'Dog' && lastSaid().rate < 0.7, lastSaid());
+      spoken.length = 0;
+      learn('spell').click(); await sleep(500);
+      check('spell says each letter', spoken.map((s) => s.text).join(',') === 'dee,oh,jee', spoken.map((s) => s.text));
+      $('.fc-card .ltile').click();
+      check('tap a letter to hear it', lastSaid().text === 'dee');
+      $('.fc-card [data-learn="say-sentence"]').click();
+      check('say the example sentence', lastSaid().text === 'I have a dog.');
+      LS.setPref('voiceOn', false); spoken.length = 0;
+      learn('say').click();
+      check('voice off is silent', spoken.length === 0);
+      LS.setPref('voiceOn', true);
+      await go('#/learn/alphabet', 150);
+      learn('say').click();
+      check('alphabet says letter name + word', lastSaid().text === 'ay. Apple', lastSaid());
+      await go('#/learn/animals', 150);
+    } else {
+      check('speech API available', false, 'no speechSynthesis');
+    }
+
+    // 21. Shuffle, random, favorites, teacher mode, fullscreen, keyboard
+    learn('shuffle').click(); await sleep(450);
+    check('shuffle keeps all cards', RB.classroom.state.cards.length === 30 && count() === '1 / 30');
+    learn('random').click();
+    check('random mode on', RB.classroom.state.random === true && /Random/.test(count()));
+    const idxBefore = RB.classroom.state.index;
+    learn('next').click(); await sleep(450);
+    check('random picks a different card', RB.classroom.state.index !== idxBefore);
+    learn('prev').click(); await sleep(450);
+    check('random prev goes back', RB.classroom.state.index === idxBefore);
+    learn('random').click();
+    const favId = RB.classroom.state.cards[RB.classroom.state.index].id;
+    learn('fav').click();
+    check('favorite saved', LS.isFav(favId) && learn('fav').classList.contains('fav-on'));
+    check('favorites deck has it', LS.deck('favorites').some((c) => c.id === favId));
+    learn('teacher-mode').click();
+    check('teacher mode off = simple toolbar', $('.fc-tools').classList.contains('simple') && getComputedStyle($('[data-learn="shuffle"]').closest('.tgroup')).display === 'none');
+    learn('teacher-mode').click();
+    check('teacher mode back on', !$('.fc-tools').classList.contains('simple'));
+    learn('teach').click(); await sleep(100);
+    check('fullscreen teaching mode on', document.body.classList.contains('teach-mode') && getComputedStyle($('.topbar')).display === 'none');
+    learn('teach-exit').click(); await sleep(100);
+    check('exit fullscreen teaching mode', !document.body.classList.contains('teach-mode'));
+    const i0 = RB.classroom.state.index;
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    check('keyboard → next', RB.classroom.state.index === (i0 + 1) % 30);
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+    check('keyboard space flips', $('.fc-card:not(.leaving)').classList.contains('flipped'));
+    await sleep(450);
+
+    // 22. Favorites category
+    await go('#/learn/favorites', 150);
+    check('favorites category opens', count() === '1 / 1');
+
+    // 23. Custom flashcards
+    await go('#/learn', 150);
+    $('[data-learn="new-card"]').click(); await sleep(60);
+    let ed = $('.modal-card-editor form');
+    check('card editor opens', !!ed && ed.elements.cat.value === 'mycards');
+    ed.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    check('editor requires a word', /type the vocabulary word/.test($('.modal-card-editor .form-error').textContent));
+    typeInto(ed.elements.word, 'Rocket Ship');
+    ed.querySelector('.emoji-pick[data-emoji="🎈"]').click();
+    typeInto(ed.elements.say, 'rocket ship');
+    ed.elements.def.value = 'It flies to space.\nIt is fast.';
+    typeInto(ed.elements.sentence, 'I see a rocket ship.');
+    check('editor preview', /ROCKET SHIP/.test($('.card-preview').textContent));
+    ed.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await sleep(300);
+    const mine = LS.customCards();
+    check('custom card saved', mine.length === 1 && mine[0].word === 'Rocket Ship' && mine[0].def.length === 2 && mine[0].art.e === '🎈');
+    check('opens My Cards on the new card', location.hash === '#/learn/mycards' && $('.fc-card .word-text').textContent === 'ROCKET SHIP');
+    check('custom card edit/delete visible', $('.deck').classList.contains('is-custom'));
+    learn('edit').click(); await sleep(60);
+    ed = $('.modal-card-editor form');
+    check('editor prefilled', ed.elements.word.value === 'Rocket Ship' && ed.elements.sentence.value === 'I see a rocket ship.');
+    ed.elements.word.value = 'Space Rocket';
+    ed.elements.cat.value = 'transport';
+    ed.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await sleep(250);
+    check('custom card edited', LS.customCards()[0].word === 'Space Rocket' && LS.customCards()[0].cat === 'transport');
+    check('custom card appears in its category', LS.deck('transport').some((c) => c.word === 'Space Rocket') && LS.deck('transport').length === 19);
+    const pic = await RB.modals.resizeImage(new File([await new Promise((r) => { const cv = document.createElement('canvas'); cv.width = 500; cv.height = 400; cv.getContext('2d').fillRect(0, 0, 500, 400); cv.toBlob(r); })], 'p.png', { type: 'image/png' }), 360);
+    const imgCard = LS.saveCard({ word: 'Photo', cat: LS.addCategory('Toys', '🧸').id, art: { img: pic }, def: ['A photo.'], sentence: 'I like the photo.' });
+    check('custom card with uploaded picture', !!imgCard && /<img class="art-photo"/.test(RB.art.render(imgCard)));
+    await go('#/learn', 150);
+    check('custom category on homepage', $$('.cat-card').length === 16 && /Toys/.test($('.cat-grid').textContent));
+    LS.reload();
+    check('custom cards persist after reload', LS.customCards().length === 2 && LS.state.customCats.length === 1 && LS.isFav(favId));
+    await go('#/learn/' + imgCard.cat, 150);
+    learn('delete').click(); await sleep(60);
+    $('.modal [data-ok]').click(); await sleep(250);
+    check('custom card deleted', LS.customCards().length === 1 && /No cards here yet/.test($('.deck').textContent));
+
+    // 24. Learning activities
+    for (const g of ['guess', 'spell', 'see', 'match', 'listen']) {
+      await go('#/learn/animals/game/' + g, 200);
+      if (!$('.game-' + g)) { check('game ' + g + ' opens', false); continue; }
+      const card = RB.games.state.card;
+      if (g === 'guess') {
+        check('guess: word hidden first', !!$('.hidden-answer'));
+        $('.game [data-learn="reveal"]').click();
+        check('guess: reveal shows word', $('.answer-word').textContent === card.word.toUpperCase());
+      }
+      if (g === 'spell') {
+        check('spell: blanks for each letter', $$('.blank').length === card.spell.replace(/\s/g, '').length);
+        $('.game [data-learn="reveal"]').click(); await sleep(card.spell.length * 250 + 500);
+        check('spell: reveal fills letters', $$('.blank').map((b) => b.textContent).join('') === card.spell.replace(/\s/g, ''));
+      }
+      if (g === 'see') {
+        const q1 = $('.prompt.question').textContent;
+        $('.game [data-learn="nextq"]').click();
+        check('see: next question', $('.prompt.question').textContent !== q1 && /Question 2/.test($('.prompt.question').textContent));
+        $('.game [data-learn="correct"]').click();
+        check('see: correct adds a star', $('.score-num').textContent === '1');
+      }
+      if (g === 'match' || g === 'listen') {
+        const choices = $$('.choice');
+        check(g + ': 4 options incl. answer', choices.length === 4 && choices.some((c) => c.dataset.pick === card.id));
+        const wrong = choices.find((c) => c.dataset.pick !== card.id);
+        wrong.click();
+        check(g + ': wrong answer shakes', wrong.classList.contains('wrong') && $('.score-num').textContent === '0');
+        choices.find((c) => c.dataset.pick === card.id).click();
+        check(g + ': right answer scores', $('.choice.right') && $('.score-num').textContent === '1');
+        if (g === 'listen' && window.speechSynthesis) check('listen: word is spoken', spoken.some((s) => s.text === card.say));
+      }
+      $('.game [data-learn="next"]').click();
+      check(g + ': next picture', RB.games.state.card !== card);
+    }
+
+    // 25. Reward Board integration
+    const totalBefore = RB.store.total();
+    await go('#/learn/animals', 150);
+    learn('reward').click(); await sleep(60);
+    check('reward picker lists rewards', $$('.reward-pick').length === RB.store.allRewards().length);
+    $('.reward-pick[data-give="star"]').click(); await sleep(100);
+    check('reward given from flashcards', RB.store.total() === totalBefore + 1 && $('#celebration').classList.contains('show'));
+    await sleep(1900);
+    check('chip total updated', /1/.test($('.chip-stars').textContent));
+    $('.nav-tab[data-view="board"]').click(); await sleep(200);
+    check('switch back to Reward Board', document.body.classList.contains('on-board') && !$('#viewBoard').hidden);
+    check('reward is on the board', tileCount('star') === 'x1' && S().studentName === 'Alex');
+    $('.nav-tab[data-view="learn"]').click(); await sleep(200);
+    check('switch to flashcards again', document.body.classList.contains('on-learn') && !!$('.learn-home'));
+    check('no horizontal scroll (flashcards)', document.documentElement.scrollWidth <= window.innerWidth, [document.documentElement.scrollWidth, window.innerWidth]);
+    await go('#/board', 150);
     check('no JS errors', window.__errors.length === 0, window.__errors);
   } catch (e) {
     failed++;
@@ -179,5 +409,5 @@
   out.unshift((failed ? 'RESULT: ' + failed + ' FAILED' : 'RESULT: ALL PASSED') + ' (' + out.length + ' checks)');
   document.getElementById('results').textContent = out.join('\n');
   document.title = failed ? 'FAILED' : 'PASSED';
-  try { localStorage.removeItem(window.RB_STORAGE_KEY); } catch (e) { /* ignore */ }
+  try { Object.keys(localStorage).filter((k) => k.indexOf(window.RB_STORAGE_KEY) === 0).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
 })();

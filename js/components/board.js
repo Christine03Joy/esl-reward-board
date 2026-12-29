@@ -114,7 +114,8 @@
     let landed = false;
     const done = () => { if (!landed) { landed = true; land(reward.id, gen); } };
     const tile = tileEl(reward.id);
-    if (!tile || !document.body.animate || !fromRect) { done(); return; }
+    // Board hidden (teacher is on the Flashcard Classroom): just add it, no flight.
+    if (!tile || !tile.getClientRects().length || !document.body.animate || !fromRect) { done(); return; }
 
     let size = fromRect.width;
     let cx = fromRect.left + fromRect.width / 2;
@@ -157,6 +158,7 @@
     dropPending(id);
     render();
     RB.studentHeader.render();
+    if (RB.app && RB.app.renderChip) RB.app.renderChip();
     const t = tileEl(id);
     if (t) {
       t.classList.add('stamp');

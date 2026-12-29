@@ -7,7 +7,7 @@
   var p = new URLSearchParams(location.search);
   var f = document.createElement('iframe');
   f.width = p.get('w') || 390; f.height = p.get('h') || 844;
-  f.src = 'preview.html?' + (p.get('q') || 'state=full');
+  f.src = 'preview.html?' + (p.get('q') || 'state=full') + (p.get('r') ? '#/' + p.get('r') : '');
   document.body.appendChild(f);
 </script>
 </body></html>

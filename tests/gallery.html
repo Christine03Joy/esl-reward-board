@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcard illustration gallery</title>
+  <script>window.RB_STORAGE_KEY = 'esl-reward-board:gallery';</script>
+  <style>
+    body { background: #f4f1ff; }
+    #root { display: none; }
+    .gal { display: grid; grid-template-columns: repeat(auto-fill, 190px); gap: 12px; padding: 12px; font-family: Fredoka, sans-serif; }
+    .gal figure { margin: 0; background: #fff; border-radius: 16px; padding: 6px; text-align: center; }
+    .gal .fc-art { height: 170px; }
+    .gal figcaption { font-weight: 600; color: #3b2a6b; padding-top: 4px; }
+  </style>
+</head>
+<body>
+  <!-- Shows every illustration of one category: gallery.html?cat=actions  (or ?cat=all) -->
+  <div id="root"></div>
+  <div class="gal" id="gal"></div>
+  <script src="load.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var qs = new URLSearchParams(location.search); var q = qs.get('cat') || 'actions'; if (qs.get('size')) { var st = document.createElement('style'); st.textContent = '.gal{grid-template-columns:repeat(auto-fill,' + qs.get('size') + 'px)} .gal .fc-art{height:' + (qs.get('size') - 20) + 'px}'; document.head.appendChild(st); }
+      var cats = q === 'all' ? RB.vocab.categories : [RB.vocab.get(q)];
+      var html = '';
+      cats.forEach(function (cat) {
+        var from = +(qs.get('from') || 0), to = +(qs.get('to') || 999);
+        cat.cards.slice(from, to).forEach(function (c) {
+          html += '<figure class="theme-' + cat.theme + '"><div class="fc-art scene-' + cat.theme + '">' + RB.art.render(c) + '</div><figcaption>' + (c.title ? c.title + ' · ' : '') + c.word + '</figcaption></figure>';
+        });
+      });
+      document.getElementById('gal').innerHTML = html;
+      document.title = 'gallery ' + q;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Star Class – ESL Reward Board & Flashcards",
+  "short_name": "Star Class",
+  "description": "Reward board and interactive flashcard classroom for online English lessons.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#c4e9ff",
+  "theme_color": "#7c4dff",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

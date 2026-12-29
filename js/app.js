@@ -26,10 +26,16 @@
         '<header class="topbar">' +
           '<div class="brand">' +
             '<span class="brand-logo" aria-hidden="true">⭐</span>' +
-            '<div><h1>Star Class Rewards</h1><p>Virtual English Classroom</p></div>' +
+            '<div><h1>Star Class</h1><p>Virtual English Classroom</p></div>' +
           '</div>' +
-          '<nav class="controls" id="controls" aria-label="Board controls"></nav>' +
+          '<nav class="main-nav" aria-label="Sections">' +
+            '<a class="nav-tab" href="#/board" data-view="board">' + RB.util.emojiImg('🏆', 'nav-ico') + '<span>Reward Board</span></a>' +
+            '<a class="nav-tab" href="#/learn" data-view="learn">' + RB.util.emojiImg('📚', 'nav-ico') + '<span>Flashcard Classroom</span></a>' +
+          '</nav>' +
+          '<a class="student-chip" id="studentChip" href="#/board" title="Open the Reward Board"></a>' +
+          '<div class="controls" id="controls" role="toolbar" aria-label="Reward Board controls"></div>' +
         '</header>' +
+        '<div class="view view-board" id="viewBoard">' +
         '<aside class="sidebar" aria-label="Rewards">' +
           '<h2 class="sidebar-title"><span aria-hidden="true">🏆</span> CHOOSE A REWARD</h2>' +
           '<div class="reward-grid" id="rewardGrid"></div>' +
@@ -42,6 +48,8 @@
           '<section class="student-header" id="studentHeader" aria-label="Student"></section>' +
           '<section class="board" id="board" aria-label="Reward collection" aria-live="polite"></section>' +
         '</main>' +
+        '</div>' +
+        '<div class="view view-learn" id="viewLearn" hidden></div>' +
       '</div>' +
       '<div id="celebration" class="celebration" aria-hidden="true"></div>' +
       '<div id="milestone" class="milestone" aria-hidden="true"></div>' +
@@ -51,11 +59,45 @@
     );
   }
 
+  function renderChip() {
+    const s = RB.store.state;
+    const chip = document.getElementById('studentChip');
+    if (!chip) return;
+    chip.innerHTML = '<span class="chip-avatar">' + RB.util.escapeHtml(s.avatar) + '</span>' +
+      '<span class="chip-name">' + (s.studentName ? RB.util.escapeHtml(s.studentName) : 'Student') + '</span>' +
+      '<span class="chip-stars">' + RB.util.emojiImg('⭐', 'chip-star') + '<b>' + RB.board.displayTotal() + '</b></span>';
+  }
+
   function renderAll() {
     RB.sidebar.render();
     RB.studentHeader.render();
     RB.board.render();
     RB.controls.render();
+    renderChip();
+  }
+
+  /* ---------- Navigation between the two sections (hash router) ---------- */
+
+  let currentView = '';
+
+  function route() {
+    const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    const view = parts[0] === 'learn' ? 'learn' : 'board';
+    const changed = view !== currentView;
+    if (changed && currentView === 'learn') RB.classroom.leave();
+    currentView = view;
+    document.body.classList.toggle('on-learn', view === 'learn');
+    document.body.classList.toggle('on-board', view === 'board');
+    document.getElementById('viewBoard').hidden = view !== 'board';
+    document.getElementById('viewLearn').hidden = view !== 'learn';
+    document.querySelectorAll('.nav-tab').forEach((t) => {
+      const on = t.dataset.view === view;
+      t.classList.toggle('active', on);
+      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    if (view === 'learn') RB.classroom.open(parts.slice(1));
+    else if (changed) RB.board.render();
+    try { localStorage.setItem((window.RB_STORAGE_KEY || 'esl-reward-board:v1') + ':view', view); } catch (e) { /* ignore */ }
   }
 
   /* ---------- Actions ---------- */
@@ -144,12 +186,27 @@
     RB.board.init();
     RB.celebration.init();
     RB.controls.init();
+    RB.classroom.init();
     RB.store.subscribe(renderAll);
     renderAll();
+
+    // Open the section used last time (or the one in the URL).
+    if (!location.hash) {
+      let last = 'board';
+      try { last = localStorage.getItem((window.RB_STORAGE_KEY || 'esl-reward-board:v1') + ':view') || 'board'; } catch (e) { /* ignore */ }
+      history.replaceState(null, '', '#/' + (last === 'learn' ? 'learn' : 'board'));
+    }
+    window.addEventListener('hashchange', route);
+    route();
     document.documentElement.classList.add('ready');
+
+    // Offline support on the live site (service workers don't run from file://).
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.RB_STORAGE_KEY) {
+      navigator.serviceWorker.register('sw.js').catch(() => { /* offline mode just won't be available */ });
+    }
   }
 
-  RB.app = { init, giveReward, undo, toggleSound, clearAll, startNewStudent, removeCustomReward };
+  RB.app = { init, giveReward, undo, toggleSound, clearAll, startNewStudent, removeCustomReward, renderChip };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
