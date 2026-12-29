@@ -718,15 +718,18 @@ body.teach-mode .view-learn { overflow: hidden; }
 
 /* ---------- Copyright credit + About ---------- */
 
-.app-footer { flex: none; display: flex; justify-content: center; padding-top: 2px; }
+/* Floating, see-through watermark: no box, does not take up space, clearer on hover */
+.app-footer { position: fixed; right: 12px; bottom: 8px; z-index: 30; pointer-events: none; }
 .brand-credit {
-  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
-  padding: 4px 14px 4px 8px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, 0.9);
-  background: rgba(255, 255, 255, 0.82); color: var(--ink); font: inherit; font-size: 0.82rem; font-weight: 600;
-  box-shadow: var(--shadow-soft); transition: transform 0.15s, background 0.2s;
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; pointer-events: auto;
+  padding: 2px 4px; border: none; background: transparent; color: var(--ink);
+  font: inherit; font-size: 0.74rem; font-weight: 600; opacity: 0.5;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.95), 0 0 8px rgba(255, 255, 255, 0.8);
+  transition: opacity 0.2s;
 }
-.brand-credit:hover { transform: translateY(-2px); background: #fff; }
-.brand-credit img { height: 22px; width: auto; display: block; }
+.brand-credit:hover, .brand-credit:focus-visible { opacity: 0.95; }
+.brand-credit img { filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9)); }
+.brand-credit img { height: 18px; width: auto; display: block; }
 .modal-about { width: min(520px, 100%); text-align: center; }
 .about-logo img { width: min(300px, 80%); height: auto; margin: 4px auto 8px; display: block; }
 .about-line { margin: 6px 0; font-size: 1.1rem; color: var(--ink); }
