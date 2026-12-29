@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reward Board – preview states for screenshots</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    // ?state=empty|full  &show=celebrate|milestone   (separate storage key; never touches real data)
+    var q = new URLSearchParams(location.search);
+    if (q.get('still')) document.write('<style>.celebration *, .milestone * { animation: none !important; }</style>');
+    window.RB_STORAGE_KEY = 'esl-reward-board:preview:' + Date.now();
+    if (q.get('state') !== 'empty') {
+      localStorage.setItem(window.RB_STORAGE_KEY, JSON.stringify({
+        studentName: 'Emily', avatar: '👧', sound: false,
+        counts: { star: 3, candy: 2, 'ice-cream': 1, heart: 3, rainbow: 1, cat: 1 },
+        order: ['star', 'candy', 'ice-cream', 'heart', 'rainbow', 'cat'],
+        history: ['star', 'candy', 'star', 'ice-cream', 'heart', 'heart', 'candy', 'star', 'heart', 'rainbow', 'cat'],
+        milestonesDone: [5, 10]
+      }));
+    }
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="../js/util.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/sound.js"></script>
+  <script src="../js/confetti.js"></script>
+  <script src="../js/components/rewardCard.js"></script>
+  <script src="../js/components/sidebar.js"></script>
+  <script src="../js/components/studentHeader.js"></script>
+  <script src="../js/components/board.js"></script>
+  <script src="../js/components/celebration.js"></script>
+  <script src="../js/components/modals.js"></script>
+  <script src="../js/components/controls.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var show = q.get('show');
+      if (show === 'celebrate') RB.app.giveReward('star');
+      if (show === 'milestone') RB.celebration.showMilestone(RB.store.MILESTONES[1]);
+      if (show === 'custom') RB.modals.customReward();
+    });
+  </script>
+</body>
+</html>

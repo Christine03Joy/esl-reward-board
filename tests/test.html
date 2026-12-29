@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reward Board – automated test</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    // Use a throw-away storage key so tests never touch a real class board.
+    window.RB_STORAGE_KEY = 'esl-reward-board:test:' + Date.now();
+    window.__errors = [];
+    window.addEventListener('error', function (e) { window.__errors.push(String(e.message)); });
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <pre id="results" style="position:fixed;left:0;bottom:0;z-index:999;background:#fff;max-height:40vh;overflow:auto;margin:0;font-size:11px"></pre>
+  <script src="../js/util.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/sound.js"></script>
+  <script src="../js/confetti.js"></script>
+  <script src="../js/components/rewardCard.js"></script>
+  <script src="../js/components/sidebar.js"></script>
+  <script src="../js/components/studentHeader.js"></script>
+  <script src="../js/components/board.js"></script>
+  <script src="../js/components/celebration.js"></script>
+  <script src="../js/components/modals.js"></script>
+  <script src="../js/components/controls.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="tests.js"></script>
+</body>
+</html>
