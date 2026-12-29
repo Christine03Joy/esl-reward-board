@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'clothes', name: 'Clothing and Accessories', icon: '👕', theme: 'closet', motion: 'sway',
   desc: 'Shirts, shoes, hats and more to wear!',

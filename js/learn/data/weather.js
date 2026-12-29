@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'weather', name: 'Weather', icon: '🌦️', theme: 'clouds', motion: 'none',
   desc: 'Sunny, rainy, snowy and windy days!',

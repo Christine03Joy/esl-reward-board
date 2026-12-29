@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'drinks', name: 'Beverages', icon: '🧃', theme: 'cafe', motion: 'float',
   desc: 'Yummy drinks, hot and cold!',

@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'food', name: 'Food and Snacks', icon: '🍔', theme: 'picnic', motion: 'bob',
   desc: 'Burgers, fries, pizza, tacos, cookies and more!',

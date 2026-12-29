@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /*
  * Offline support for the live (GitHub Pages) site.
  * - App files (HTML/CSS/JS): network first, so updates show up right away; cached copy when offline.
@@ -17,6 +18,7 @@ async function precache() {
     const list = await (await fetch('js/emoji-assets.js', { cache: 'reload' })).text();
     const keys = (list.match(/"([0-9a-f-]+)"/g) || []).map((k) => k.slice(1, -1));
     await Promise.all(keys.map((k) => add('assets/emoji/' + k + '.svg')));
+    await Promise.all(['assets/brand/logo-mark.png', 'assets/brand/logo-full.png'].map(add));
     const world = await (await fetch('js/learn/data/world.js', { cache: 'reload' })).text();
     const flags = (world.match(/\['([a-z]{2})',/g) || []).map((m) => m.slice(2, 4));
     await Promise.all(flags.map((c) => add('assets/flags/' + c + '.svg')));

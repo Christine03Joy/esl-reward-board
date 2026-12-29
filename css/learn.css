@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /* ==========================================================================
    Navigation + Flashcard Classroom
    ========================================================================== */
@@ -713,3 +714,22 @@ body.teach-mode .view-learn { overflow: hidden; }
 .lc-play { flex: none; width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer; background: #fff; display: grid; place-items: center; box-shadow: 0 3px 0 #d9ceff; }
 .lc-play .emo { width: 24px; height: 24px; }
 .lc-input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; padding: 7px 10px; border-radius: 10px; border: 2px solid #e4dbff; background: #fff; color: var(--ink); }
+
+
+/* ---------- Copyright credit + About ---------- */
+
+.app-footer { flex: none; display: flex; justify-content: center; padding-top: 2px; }
+.brand-credit {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  padding: 4px 14px 4px 8px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.82); color: var(--ink); font: inherit; font-size: 0.82rem; font-weight: 600;
+  box-shadow: var(--shadow-soft); transition: transform 0.15s, background 0.2s;
+}
+.brand-credit:hover { transform: translateY(-2px); background: #fff; }
+.brand-credit img { height: 22px; width: auto; display: block; }
+.modal-about { width: min(520px, 100%); text-align: center; }
+.about-logo img { width: min(300px, 80%); height: auto; margin: 4px auto 8px; display: block; }
+.about-line { margin: 6px 0; font-size: 1.1rem; color: var(--ink); }
+.about-copy { margin: 10px 0; padding: 10px 14px; border-radius: 14px; background: #f6f2ff; color: var(--ink); font-size: 0.95rem; }
+.about-credits { margin: 8px 0 14px; color: var(--ink-soft); font-size: 0.82rem; }
+@media (max-width: 560px) { .brand-credit span { font-size: 0.72rem; } }

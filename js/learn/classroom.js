@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /*
  * Flashcard Classroom: category homepage + flashcard viewer with Teacher Mode.
  * Routes (hash):  #/learn  ·  #/learn/<category>  ·  #/learn/<category>/game/<activity>

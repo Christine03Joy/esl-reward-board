@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'shapes', name: 'Shapes', icon: '🔷', theme: 'geo', motion: 'none',
   desc: 'Circles, squares, stars and 3D shapes!',

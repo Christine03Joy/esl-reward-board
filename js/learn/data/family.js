@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'family', name: 'Family Members', icon: '🏡', theme: 'home', motion: 'bob',
   desc: 'Mom, dad, brother, sister and grandparents!',

@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /* Shared helpers: escaping, random picks, reward visuals, toast messages. */
 window.RB = window.RB || {};
 

@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /* Reward Card: one big clickable reward tile in the sidebar. Also provides reward colours. */
 (function (RB) {
   'use strict';

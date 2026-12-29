@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /*
  * Vocabulary library registry.
  * Each category lives in its own file in js/learn/data/ and calls RB.vocab.add({...}).

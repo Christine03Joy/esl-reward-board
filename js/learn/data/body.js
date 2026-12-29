@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'body', name: 'Body Parts', icon: '🙋', theme: 'body', motion: 'none',
   desc: 'Head, shoulders, knees and toes!',

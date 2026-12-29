@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'feelings', name: 'Feelings and Emotions', icon: '😊', theme: 'hearts', motion: 'bounce',
   desc: 'Happy, sad, excited, scared — how do you feel?',

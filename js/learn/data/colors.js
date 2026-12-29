@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'colors', name: 'Colors', icon: '🎨', theme: 'rainbow', motion: 'none',
   desc: 'Red, blue, yellow and every color of the rainbow!',

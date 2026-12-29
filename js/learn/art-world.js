@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /* Flags, country outlines and continent maps (Natural Earth data, public domain; flags from flag-icons, MIT). */
 (function (RB) {
   'use strict';

@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /*
  * Inline icons from Lucide (https://lucide.dev, ISC License).
  * Inlined so the app needs no network request or build step.

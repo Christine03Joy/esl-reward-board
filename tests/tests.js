@@ -448,6 +448,11 @@
     $('.nav-tab[data-view="learn"]').click(); await sleep(200);
     check('switch to flashcards again', document.body.classList.contains('on-learn') && !!$('.learn-home'));
     check('no horizontal scroll (flashcards)', document.documentElement.scrollWidth <= window.innerWidth, [document.documentElement.scrollWidth, window.innerWidth]);
+    // Copyright / ownership (2026-12-29)
+    check('credit line with logo is on screen', /Christine Joy Portuguez/.test($('.brand-credit').textContent) && !!$('.brand-credit img'));
+    $('.brand-credit').click(); await sleep(250);
+    check('About box shows logo, owner and rights', !!$('.modal-about img[alt="Christine Joy Portuguez"]') && /All rights reserved/.test($('.modal-about').textContent) && /Christine Joy Portuguez/.test($('.modal-about').textContent));
+    $('.modal-about [data-close].btn').click(); await sleep(250);
     await go('#/board', 150);
     check('no JS errors', window.__errors.length === 0, window.__errors);
   } catch (e) {

@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /*
  * Pronunciation with the browser's free Web Speech API (speechSynthesis).
  * Picks the most natural-sounding English voice available on the device.

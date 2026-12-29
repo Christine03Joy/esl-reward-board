@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'toys', name: 'Toys', icon: '🧸', theme: 'toys', motion: 'bounce',
   desc: 'Teddy bears, balls, blocks and fun games!',

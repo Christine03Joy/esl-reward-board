@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'actions', name: 'Action Words', icon: '🤸', theme: 'action', motion: 'none',
   desc: 'Clap, jump, run, sit — classroom actions and verbs!',

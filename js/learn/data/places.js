@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'places', name: 'Places Around the World', icon: '🗺️', theme: 'city', motion: 'float',
   desc: 'Visit places in town and famous landmarks!',

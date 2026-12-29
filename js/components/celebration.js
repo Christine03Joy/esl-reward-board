@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /*
  * Celebration Overlay + Milestone Celebration.
  * The overlay never blocks clicks (pointer-events: none), so the teacher can

@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'transport', name: 'Transportation', icon: '🚌', theme: 'sky', motion: 'drive',
   desc: 'Cars, trains, planes and more ways to go!',

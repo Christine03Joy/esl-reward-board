@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /*
  * App state + localStorage persistence.
  * Each reward type keeps its own count (a star and a candy stay separate).

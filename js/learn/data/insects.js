@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'insects', name: 'Insects and Bugs', icon: '🐞', theme: 'garden', motion: 'float',
   desc: 'Tiny creepy-crawly friends!',

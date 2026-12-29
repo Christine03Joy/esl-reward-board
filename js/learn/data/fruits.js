@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'fruits', name: 'Fruits', icon: '🍓', theme: 'orchard', motion: 'bob',
   desc: 'Sweet, juicy and colorful fruits!',

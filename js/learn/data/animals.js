@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'animals', name: 'Animals', icon: '🦁', theme: 'meadow', motion: 'bob',
   desc: 'Meet furry, feathery and scaly friends!',

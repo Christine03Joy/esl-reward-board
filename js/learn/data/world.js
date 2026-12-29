@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /*
  * Shared country table for the Countries and Flags categories.
  * [code, name, article, continent, capital, language, flag description, badge emoji, spoken name (optional)]

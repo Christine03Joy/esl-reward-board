@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /* Celebration sounds made with the Web Audio API (no audio files needed). */
 (function (RB) {
   'use strict';

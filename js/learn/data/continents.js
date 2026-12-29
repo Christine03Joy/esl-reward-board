@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'continents', name: 'Continents', icon: '🌍', theme: 'ocean', motion: 'none',
   desc: 'The seven big pieces of land on Earth!',

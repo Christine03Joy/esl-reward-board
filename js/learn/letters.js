@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /*
  * How each letter of the alphabet is SPOKEN (used when spelling words and on the A–Z cards).
  *

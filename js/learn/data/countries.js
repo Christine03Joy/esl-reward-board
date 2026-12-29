@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 (function () {
   const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   RB.vocab.add({

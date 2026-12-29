@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'vegetables', name: 'Vegetables', icon: '🥕', theme: 'veggie', motion: 'bob',
   desc: 'Crunchy, healthy vegetables from the garden!',

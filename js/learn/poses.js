@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /*
  * Cartoon kid illustrations for Action Words and Body Parts.
  * One reusable SVG character; arms and legs are placed with simple 2-joint IK

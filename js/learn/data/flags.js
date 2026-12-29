@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 (function () {
   RB.vocab.add({
     id: 'flags', name: 'Flags of the World', icon: '🎌', theme: 'flags', motion: 'none',

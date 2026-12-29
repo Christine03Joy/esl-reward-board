@@ -206,5 +206,20 @@
     });
   }
 
-  RB.modals = { open, confirm, customReward, newStudent, resizeImage };
+  /** About box: who made the app, copyright and third-party credits. */
+  function about() {
+    const base = window.RB_ASSET_BASE || '';
+    open({
+      title: 'About Star Class',
+      className: 'modal-about',
+      body:
+        '<div class="about-logo"><img src="' + base + 'assets/brand/logo-full.png" alt="Christine Joy Portuguez" draggable="false"></div>' +
+        '<p class="about-line"><b>Star Class – ESL Reward Board &amp; Flashcard Classroom</b><br>Created, designed and developed by <b>Christine Joy Portuguez</b>.</p>' +
+        '<p class="about-copy">© 2026 Christine Joy Portuguez. All rights reserved.<br>The app, its design, code, original illustrations and text may not be copied, redistributed or published as someone else’s work without written permission.</p>' +
+        '<p class="about-credits">Third-party artwork keeps its own licenses: Microsoft Fluent Emoji (MIT), flag-icons (MIT), Natural Earth maps (public domain), Lucide icons (ISC).</p>' +
+        '<div class="modal-actions"><button type="button" class="btn btn-primary" data-close>Close</button></div>'
+    });
+  }
+
+  RB.modals = { open, confirm, customReward, newStudent, resizeImage, about };
 })(window.RB);

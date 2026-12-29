@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /*
  * Learning activities (teacher-controlled, no AI needed):
  * Guess the Word · Spell the Word · What Do You See? · Find the Match · Listen and Guess

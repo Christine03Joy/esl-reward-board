@@ -50,6 +50,9 @@
         '</main>' +
         '</div>' +
         '<div class="view view-learn" id="viewLearn" hidden></div>' +
+        '<footer class="app-footer"><button type="button" class="brand-credit" data-action="about" title="About this app">' +
+          '<img src="' + (window.RB_ASSET_BASE || '') + 'assets/brand/logo-mark.png" alt="CP logo" draggable="false">' +
+          '<span>© 2026 Christine Joy Portuguez · All rights reserved</span></button></footer>' +
       '</div>' +
       '<div id="celebration" class="celebration" aria-hidden="true"></div>' +
       '<div id="milestone" class="milestone" aria-hidden="true"></div>' +
@@ -180,6 +183,7 @@
   function init() {
     const root = document.getElementById('root');
     root.innerHTML = shell();
+    console.info('%c⭐ Star Class © 2026 Christine Joy Portuguez. All rights reserved.', 'font-weight:bold;font-size:13px');
     RB.confetti.init();
     RB.sidebar.init();
     RB.studentHeader.init();

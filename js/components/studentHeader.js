@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /* Student Header: avatar, big editable student name, welcome message. */
 (function (RB) {
   'use strict';

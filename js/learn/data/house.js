@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'house', name: 'Parts of the House', icon: '🏠', theme: 'house', motion: 'none',
   desc: 'Rooms, doors, windows and things at home!',

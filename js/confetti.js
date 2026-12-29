@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /* Lightweight canvas confetti: bursts from a point and gentle rain from the top. */
 (function (RB) {
   'use strict';

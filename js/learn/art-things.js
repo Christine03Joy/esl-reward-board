@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /* Hand-drawn illustrations: parts of the house, school supplies, toys, snacks. */
 (function (RB) {
   'use strict';

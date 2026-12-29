@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /* Reward Sidebar: "Choose a reward" grid plus Clear All / Add Custom Reward. */
 (function (RB) {
   'use strict';

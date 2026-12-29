@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'landmarks', name: 'Famous Places Around the World', icon: '🗽', theme: 'travel', motion: 'float',
   desc: 'Visit towers, temples, mountains and wonders!',

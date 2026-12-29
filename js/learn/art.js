@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /*
  * Flashcard illustrations.
  * RB.art.render(card) -> HTML for the picture area of a card.

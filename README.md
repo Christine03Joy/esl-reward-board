@@ -1,5 +1,10 @@
 # ⭐ Star Class – ESL Reward Board & Flashcard Classroom
 
+<p><img src="assets/brand/logo-full.png" alt="Christine Joy Portuguez" width="220"></p>
+
+**Created, designed and developed by Christine Joy Portuguez.**
+© 2026 Christine Joy Portuguez. All rights reserved. See [LICENSE](LICENSE).
+
 One app, two teaching tools for online English lessons:
 
 1. **Reward Board** – click a reward, it pops up big with confetti and a "CONGRATULATIONS!"
@@ -212,6 +217,10 @@ esl-reward-board/
 ├── tests/                     Automated tests, screenshots, gallery
 └── .github/workflows/deploy.yml   Automatic GitHub Pages deployment
 ```
+
+## Copyright
+
+The app, its code, design, original illustrations, vocabulary content and logo are © 2026 Christine Joy Portuguez, all rights reserved (see `LICENSE`). The author's name appears on every screen (bottom credit, click it for the About box), in the page metadata, in a header comment in every source file and in the browser console. Third-party artwork keeps its own licenses (listed in `LICENSE`).
 
 ## Limitations
 

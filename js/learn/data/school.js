@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 RB.vocab.add({
   id: 'school', name: 'School Supplies', icon: '🎒', theme: 'school', motion: 'bob',
   desc: 'Pencils, books, rulers and things for class!',

@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /* Hand-drawn landmark illustrations (flat cartoon style, same look as the other custom pictures). */
 (function (RB) {
   'use strict';

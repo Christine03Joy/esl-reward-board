@@ -1,3 +1,4 @@
+/* © 2026 Christine Joy Portuguez. All rights reserved. Star Class – ESL Reward Board & Flashcard Classroom. */
 /*
  * Flashcard Classroom storage: custom cards, custom categories, favorites and
  * teacher preferences. Saved in localStorage (separate from the reward board).
